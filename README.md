@@ -1,327 +1,221 @@
-# TrashRoute Backend API
+<div align="center">
 
-A comprehensive waste management platform that connects customers, waste collection companies, and administrators through an efficient pickup request and route optimization system.
+# TrashRoute — Backend
 
-## 🚀 Overview
+### PHP backend for a smart waste collection and recycling coordination platform.
 
-TrashRoute is a full-stack waste management application that streamlines the process of waste collection through:
-- **Customer pickup requests** with location pinning
-- **Company route optimization** using Mapbox integration
-- **Admin management dashboard** with analytics and reporting
-- **Real-time tracking** and OTP verification system
-- **Payment processing** and feedback management
+![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL%2FMariaDB-Database-4479A1?logo=mysql&logoColor=white)
+![Composer](https://img.shields.io/badge/Composer-Dependencies-885630?logo=composer&logoColor=white)
+![PHPMailer](https://img.shields.io/badge/PHPMailer-Email-0078D4)
 
-## 🏗️ Architecture
-
-- **Backend**: PHP 8.2+ with PDO and MySQL
-- **Frontend**: React 18 with Vite and Tailwind CSS
-- **Database**: MySQL/MariaDB
-- **Maps**: Mapbox integration for route optimization
-- **Authentication**: JWT-based token system
-- **Security**: CORS, SQL injection prevention, input sanitization
-
-## 📋 Prerequisites
-
-- XAMPP (Apache + MySQL)
-- PHP 8.2+
-- MySQL/MariaDB
-- Node.js (for frontend development)
-
-## 🛠️ Setup Instructions
-
-### 1. XAMPP Setup
-1. Install XAMPP on your system
-2. Start Apache and MySQL services
-3. Place the backend folder in your XAMPP htdocs directory
-
-### 2. Database Setup
-1. Open phpMyAdmin (http://localhost/phpmyadmin)
-2. Create a new database named `trashroute`
-3. Import the `database.sql` file to create all tables
-4. Verify all tables are created successfully
-
-### 3. Configuration
-1. Update database connection in `config/database.php` if needed:
-   ```php
-   - Host: localhost
-   - Username: root
-   - Password: (empty by default)
-   - Database: trashroute
-   ```
-
-### 4. Frontend Setup
-1. Navigate to `TrashRouteFrontend` directory
-2. Run `npm install` to install dependencies
-3. Run `npm run dev` to start the development server
-4. Access the application at `http://localhost:5175`
-
-## 👥 User Roles & Features
-
-### 🔐 Admin
-- **Dashboard**: Comprehensive analytics and overview
-- **User Management**: Manage customers, companies, and requests
-- **Route Management**: Create and assign pickup routes
-- **Reports**: Generate monthly reports and analytics
-- **Contact Management**: Handle customer inquiries
-- **Notifications**: Send system-wide notifications
-- **Feedback Management**: Review service ratings
-
-### 🏢 Company (Waste Collection)
-- **Waste Preferences**: Set preferred waste types to collect
-- **Route Access**: View assigned pickup routes
-- **Route Mapping**: Interactive map with optimized routes
-- **Payment Processing**: Handle customer payments
-- **Pickup Verification**: OTP-based pickup confirmation
-- **Feedback System**: Rate and comment on pickups
-- **History Logs**: Track completed pickups
-
-### 👤 Customer
-- **Waste Type Selection**: Choose type of waste to dispose
-- **Location Pinning**: Set pickup location on interactive map
-- **Pickup Requests**: Submit waste pickup requests
-- **OTP Verification**: Secure pickup verification
-- **Real-time Tracking**: Track pickup status
-- **Payment**: Pay for waste collection services
-- **Feedback**: Rate service quality
-- **History**: View past pickup records
-
-## 🔌 API Endpoints
-
-### Authentication
-- **POST** `/api/auth/login.php` - User login
-- **POST** `/api/auth/logout.php` - User logout
-- **POST** `/api/auth/check_session.php` - Session validation
-
-### Registration & OTP
-- **POST** `/api/request_otp.php` - Request OTP for customer registration
-- **POST** `/api/request_otp_company.php` - Request OTP for company registration
-- **POST** `/api/verify_otp_and_register.php` - Verify OTP and complete registration
-- **POST** `/api/verify_otp_registercompany.php` - Verify OTP for company registration
-
-### Customer Operations
-- **POST** `/Customer/CustomerTrashType.php` - Submit waste type selection
-- **POST** `/Customer/CustomerLocationPin.php` - Pin pickup location
-- **POST** `/Customer/pickupotp.php` - Verify pickup OTP
-- **GET** `/Customer/trackPickup.php` - Track pickup status
-- **GET** `/Customer/historylogs.php` - View pickup history
-- **POST** `/Customer/submitFeedback.php` - Submit service feedback
-
-### Company Operations
-- **POST** `/Company/Companywasteprefer.php` - Set waste preferences
-- **POST** `/Company/Routeaccess.php` - Access assigned routes
-- **POST** `/Company/Routemap.php` - Get route mapping data
-- **POST** `/Company/payments.php` - Process payments
-- **POST** `/Company/company_feedback.php` - Submit pickup feedback
-- **GET** `/Company/comhistorylogs.php` - View company history
-
-### Admin Operations
-- **GET** `/admin/managecustomers.php` - Get all customers
-- **POST** `/admin/managecustomers.php?action=delete` - Disable customer
-- **GET** `/admin/managecompanies.php` - Get all companies
-- **POST** `/admin/managecompanies.php?action=delete` - Disable company
-- **GET** `/admin/manageRequests.php` - Get all pickup requests
-- **POST** `/admin/manageRequests.php?action=delete` - Delete pickup request
-- **GET** `/admin/managecontactus.php` - Get contact submissions
-- **GET** `/admin/reports.php` - Generate reports
-- **POST** `/admin/generate_monthly_report.php` - Generate monthly reports
-- **GET** `/admin/notification.php` - Get notifications
-- **POST** `/admin/notification.php` - Send notifications
-
-### Route Management
-- **POST** `/api/route_status.php` - Update route status
-- **POST** `/api/complete_route.php` - Mark route as complete
-- **GET** `/api/notifications.php` - Get user notifications
-
-## 📊 Database Schema
-
-### Core Tables
-- `registered_users` - Central user management
-- `customers` - Customer-specific data
-- `companies` - Company-specific data
-- `admins` - Admin user data
-- `pickup_requests` - Pickup request data
-- `routes` - Route management
-- `company_feedback` - Service feedback
-- `contact_us` - Customer inquiries
-- `notifications` - System notifications
-
-## 🔒 Security Features
-
-- **JWT-based Authentication**: Secure token-based authentication
-- **Password Hashing**: PHP's built-in password_hash() function
-- **SQL Injection Prevention**: Prepared statements throughout
-- **Input Sanitization**: All user inputs are sanitized
-- **CORS Configuration**: Proper cross-origin request handling
-- **Role-based Access Control**: Different permissions for each user role
-- **Session Management**: Secure cookie-based session handling
-
-## 📱 Request/Response Format
-
-### Request Headers
-```
-Content-Type: application/json
-Authorization: Bearer <token> (for protected endpoints)
-```
-
-### Login Request
-```json
-{
-  "email": "user@example.com",
-  "password": "password123"
-}
-```
-
-### Customer Registration Request
-```json
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "password123",
-  "contact_number": "1234567890",
-  "address": "123 Main St, City"
-}
-```
-
-### Company Registration Request
-```json
-{
-  "name": "Waste Management Co",
-  "email": "company@example.com",
-  "password": "password123",
-  "contact_number": "1234567890",
-  "address": "456 Business Ave, City",
-  "company_reg_number": "REG123456"
-}
-```
-
-### Standard Response Format
-```json
-{
-  "success": true/false,
-  "message": "Response message",
-  "data": {
-    // Response data
-  },
-  "error": "Error message (if applicable)"
-}
-```
-
-## 🗂️ File Structure
-
-```
-TrashRouteBackend/
-├── admin/                    # Admin management endpoints
-│   ├── dashboard.php
-│   ├── managecustomers.php
-│   ├── managecompanies.php
-│   ├── manageRequests.php
-│   ├── managecontactus.php
-│   ├── reports.php
-│   ├── generate_monthly_report.php
-│   └── notification.php
-├── api/                      # Core API endpoints
-│   ├── auth/                # Authentication endpoints
-│   ├── notifications.php
-│   ├── route_status.php
-│   └── complete_route.php
-├── classes/                  # PHP classes
-│   ├── User.php
-│   ├── Admin.php
-│   ├── Customer.php
-│   └── Company.php
-├── Company/                  # Company-specific endpoints
-│   ├── Companywasteprefer.php
-│   ├── Routeaccess.php
-│   ├── Routemap.php
-│   ├── payments.php
-│   └── company_feedback.php
-├── Customer/                 # Customer-specific endpoints
-│   ├── CustomerTrashType.php
-│   ├── CustomerLocationPin.php
-│   ├── pickupotp.php
-│   ├── trackPickup.php
-│   └── submitFeedback.php
-├── config/                   # Configuration files
-│   ├── database.php
-│   └── email_config.php
-├── utils/                    # Utility functions
-│   ├── helpers.php
-│   ├── session_auth_middleware.php
-│   ├── company_validator.php
-│   └── customer_validator.php
-├── PHPMailer/               # Email functionality
-├── vendor/                  # Composer dependencies
-├── database.sql            # Database schema
-└── README.md               # This file
-```
-
-## 🧪 Testing
-
-### Manual Testing
-1. Use Postman or similar tool to test API endpoints
-2. Test authentication with different user roles
-3. Verify CRUD operations for each user type
-4. Test route optimization and mapping functionality
-5. Verify payment processing and OTP systems
-
-### Test Credentials
-- **Admin**: admin@gmail.com / admin
-- **Test Company**: Use company registration endpoint
-- **Test Customer**: Use customer registration endpoint
-
-## 🚨 Troubleshooting
-
-### Common Issues
-- **Database Connection**: Check XAMPP services are running
-- **CORS Errors**: Verify CORS headers in PHP files
-- **Authentication Issues**: Check token generation and validation
-- **Mapbox Errors**: Verify Mapbox API key configuration
-- **File Permissions**: Ensure proper file permissions on server
-
-### Error Logs
-- Check Apache error logs in XAMPP
-- Review PHP error logs
-- Monitor browser console for frontend errors
-
-## 🔄 Business Workflow
-
-### Customer Pickup Process
-1. Customer selects waste type
-2. Customer pins pickup location
-3. System generates pickup request
-4. Admin assigns request to company
-5. Company receives route with optimized path
-6. Company executes pickup with OTP verification
-7. Customer pays for service
-8. Both parties provide feedback
-
-### Route Optimization
-- Uses Mapbox Directions API for optimal routing
-- Implements nearest neighbor algorithm as fallback
-- Considers traffic conditions and distance
-- Generates turn-by-turn directions
-
-## 📈 Performance & Scalability
-
-- **Database Optimization**: Indexed queries and prepared statements
-- **Route Caching**: Optimized route calculations
-- **Efficient Algorithms**: Nearest neighbor and Mapbox optimization
-- **Responsive Design**: Mobile-friendly interface
-- **Error Handling**: Comprehensive error management
-
-## 🤝 Contributing
-
-1. Follow PSR coding standards
-2. Use prepared statements for database queries
-3. Implement proper error handling
-4. Add appropriate CORS headers
-5. Test all endpoints thoroughly
-6. Update documentation for new features
-
-## 📄 License
-
-This project is proprietary software for TrashRoute waste management platform.
+</div>
 
 ---
 
-**TrashRoute** - Making waste management efficient and environmentally responsible for a cleaner tomorrow.
+## Overview
+
+TrashRoute is a waste collection and recycling coordination system that connects customers who need waste collected with registered waste management companies. This repository contains the PHP backend used by the web application.
+
+The backend handles customer, company, and administrator accounts; pickup requests; route creation and mapping; pickup verification using OTP; notifications; feedback; payments; and administrative management. It uses PHP with PDO database access and a MySQL/MariaDB relational database.
+
+## Key Features
+
+- **Multi-role Authentication:** Login and session handling for customers, companies, and administrators.
+- **Customer Registration:** Validates customer details, stores password hashes, and supports OTP-based registration verification.
+- **Company Registration:** Company registration and OTP verification workflows.
+- **Pickup Requests:** Create, view, track, and cancel customer waste pickup requests.
+- **Waste Categories:** Supports waste types including plastic, paper, glass, and metal.
+- **Location-aware Requests:** Stores latitude and longitude for pickup locations.
+- **Route Management:** Allows companies and administrators to manage collection routes and map pickup requests to routes.
+- **Route Completion:** Supports route completion workflows and related notification updates.
+- **OTP Pickup Verification:** Uses OTP verification as part of pickup confirmation.
+- **Notifications:** Stores and retrieves notifications for relevant users and actions.
+- **Feedback & Ratings:** Supports customer feedback and company feedback, including ratings and comments.
+- **Payments:** Includes payment-related functionality for company route activation.
+- **Admin Management:** Provides administration pages and functionality for customers, companies, requests, routes, reports, notifications, and contact messages.
+- **Email Delivery:** Uses PHPMailer for email-related workflows.
+- **Report Generation:** Includes monthly report functionality and PDF generation dependencies.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| PHP | Server-side application logic |
+| MySQL / MariaDB | Relational database |
+| PDO | Database access and prepared statements |
+| Composer | PHP dependency management |
+| PHPMailer | Email sending |
+| Dompdf | PDF generation |
+| JSON | Data exchange between frontend and backend |
+| Sessions & JWT utilities | Authentication and session handling |
+| Apache / XAMPP | Local PHP development environment |
+
+## Application Modules
+
+| Module | Responsibility |
+|---|---|
+| `Customer/` | Customer pickup requests, tracking, history, feedback, and pickup verification |
+| `Company/` | Company route access, route maps, payments, preferences, and feedback |
+| `admin/` | Admin dashboard, user management, routes, requests, reports, and notifications |
+| `api/` | Authentication, OTP, profile, notification, contact, and route-related endpoints |
+| `classes/` | User, customer, company, admin, route, payment, pickup request, and notification logic |
+| `config/` | Database and email configuration |
+| `utils/` | Validation, helpers, and session authentication middleware |
+| `PHPMailer/` | Email library source |
+
+## Database
+
+The repository includes `database.sql`, which contains the database schema and sample records for the `trashroute` database.
+
+The schema includes tables such as:
+
+- `registered_users`
+- `admins`
+- `customers`
+- `companies`
+- `pickup_requests`
+- `routes`
+- `route_request_mapping`
+- `notifications`
+- `otp`
+- `payments`
+- `customer_feedback`
+- `company_feedback`
+- `contact_us`
+
+The SQL dump was generated using MariaDB 10.4.32 and phpMyAdmin 5.2.1. Review the SQL file before importing it into a different database version.
+
+## Project Structure
+
+```text
+TrashRouteBackend/
+├── admin/                  # Admin pages and management functions
+├── api/                    # API endpoints and authentication
+│   └── auth/
+├── classes/                # PHP classes for core entities
+├── config/                 # Database and email configuration
+├── Customer/               # Customer-side backend operations
+├── Company/                # Company-side backend operations
+├── utils/                  # Helpers, validation, authentication
+├── PHPMailer/               # Email library
+├── database.sql            # Database schema and sample data
+├── composer.json           # PHP dependencies
+├── composer.lock
+└── .htaccess
+```
+
+## Getting Started
+
+### Prerequisites
+
+- PHP 8.2 or compatible version
+- Apache web server
+- MySQL or MariaDB
+- Composer
+- XAMPP, WAMP, or another PHP development environment
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Mathu2103/TrashRouteBackend.git
+```
+
+Place the project inside your web server's document root. For XAMPP on macOS, this is commonly the `htdocs` directory.
+
+### 2. Install PHP dependencies
+
+Open a terminal in the backend project directory and run:
+
+```bash
+composer install
+```
+
+The Composer configuration declares Dompdf and PHPMailer dependencies.
+
+### 3. Create the database
+
+1. Start Apache and MySQL/MariaDB.
+2. Open phpMyAdmin.
+3. Create a database named `trashroute`.
+4. Import the repository's `database.sql` file.
+
+Alternatively, import it from the terminal:
+
+```bash
+mysql -u root -p trashroute < database.sql
+```
+
+Adjust the database name and credentials to match your local setup.
+
+### 4. Configure the database connection
+
+Open:
+
+```text
+config/database.php
+```
+
+Set the database host, database name, username, and password for your local environment.
+
+**Security:** Do not commit production database passwords or other secrets. Move credentials into environment variables or a private configuration file excluded from version control before deployment.
+
+### 5. Configure email
+
+Review:
+
+```text
+config/email_config.php
+```
+
+Configure the SMTP details required by the email workflows. Do not commit real SMTP passwords, application passwords, or API credentials.
+
+### 6. Configure the frontend origin
+
+Some PHP endpoints define allowed local frontend origins, including `http://localhost:5173` and `http://localhost:5175`. If your frontend uses a different origin, review the CORS settings in the relevant endpoint files and update them consistently.
+
+### 7. Run the application
+
+For an XAMPP setup, start Apache and MySQL, then open the backend through the local server URL matching your folder name. For example:
+
+```text
+http://localhost/TrashRouteBackend/
+```
+
+The frontend repository contains the API paths currently configured by the application. Update those paths if your local folder structure or server URL differs.
+
+## Frontend Integration
+
+The companion React frontend is maintained separately:
+
+[TrashRoute Frontend](https://github.com/Mathu2103/TrashRouteFrontend)
+
+The frontend currently references a local backend path similar to:
+
+```text
+http://localhost/Trashroutefinal1/Trashroutefinal/TrashRouteBackend
+```
+
+Update the API base paths in the frontend source to match the location where you install this backend.
+
+## Security Notes
+
+- Do not publish database credentials, SMTP credentials, secret keys, or production configuration.
+- Review the authentication and authorization checks for every endpoint before deployment.
+- Use HTTPS in production and configure secure session cookies.
+- Restrict CORS to trusted frontend origins.
+- Avoid exposing detailed PHP errors to end users in production.
+- Review the sample records in `database.sql` before using the dump outside a local development environment.
+- The repository contains payment-related code and database fields; review the implementation and use a compliant payment provider before accepting real payments.
+
+## Credits
+
+This repository is maintained as a fork/continuation for learning and further development. Please preserve attribution to the original project contributors and follow the original repository's license when reusing or distributing the code.
+
+---
+
+<div align="center">
+
+**TrashRoute — Backend**
+
+</div>
